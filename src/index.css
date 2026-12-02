@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #0B0D0E;
+    --bg-surface: #121517;
+    --bg-elevated: #181C1F;
+    --border-subtle: #22262A;
+    --text-primary: #ECEEF0;
+    --text-secondary: #9CA3AF;
+    --text-muted: #6B7280;
+    --accent-sage: #4ADE80;
+    --accent-sage-dim: rgba(74, 222, 128, 0.12);
+    --accent-amber: #FBBF24;
+    --accent-amber-dim: rgba(251, 191, 36, 0.12);
+    --accent-rose: #F87171;
+    --accent-rose-dim: rgba(248, 113, 113, 0.12);
+  }
+
+  /* Light theme */
+  [data-theme="light"] {
+    --bg-canvas: #F8F9FA;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F1F3F5;
+    --border-subtle: #E2E5E9;
+    --text-primary: #111418;
+    --text-secondary: #4B5563;
+    --text-muted: #6B7280;
+    --accent-sage: #16A34A;
+    --accent-sage-dim: rgba(22, 163, 74, 0.10);
+    --accent-amber: #D97706;
+    --accent-amber-dim: rgba(217, 119, 6, 0.10);
+    --accent-rose: #DC2626;
+    --accent-rose-dim: rgba(220, 38, 38, 0.10);
+  }
+
+  /* Low-Stimulus Mode (migraine sensitivity): reduced contrast/brightness, muted palette, zero motion */
+  [data-stimulus="low_stimulus"] {
+    --bg-canvas: #090A0B;
+    --bg-surface: #0F1113;
+    --bg-elevated: #141719;
+    --border-subtle: #1A1D20;
+    --text-primary: #B4BAC0;
+    --text-secondary: #7B828A;
+    --text-muted: #565C63;
+    --accent-sage: #4B8B68;
+    --accent-sage-dim: rgba(75, 139, 104, 0.10);
+    --accent-amber: #9E8142;
+    --accent-amber-dim: rgba(158, 129, 66, 0.10);
+    --accent-rose: #9E5A5A;
+    --accent-rose-dim: rgba(158, 90, 90, 0.10);
+  }
+
+  [data-theme="light"][data-stimulus="low_stimulus"] {
+    --bg-canvas: #E6E7E5;
+    --bg-surface: #DDDDDA;
+    --bg-elevated: #D4D5D1;
+    --border-subtle: #C4C6C1;
+    --text-primary: #3A3F44;
+    --text-secondary: #5B6168;
+    --text-muted: #747A82;
+    --accent-sage: #3B7353;
+    --accent-amber: #8C6D2E;
+    --accent-rose: #8C4A4A;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Zero unnecessary animations across the app, and strict zero motion in Low-Stimulus */
+  [data-stimulus="low_stimulus"] *,
+  [data-stimulus="low_stimulus"] *::before,
+  [data-stimulus="low_stimulus"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.lichee-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.lichee-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

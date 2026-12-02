@@ -1,0 +1,9 @@
+.neon
+node_modules/
+.env.local
+
+.env
+dist/
+release/
+android/app/build/
+android/.gradle/

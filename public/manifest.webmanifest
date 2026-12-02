@@ -1,0 +1,18 @@
+{
+  "name": "Lichee — Personal Health & Lifestyle Companion",
+  "short_name": "Lichee",
+  "description": "Less life management, more life awareness. Your life, a little more in sync.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0D0E",
+  "theme_color": "#0B0D0E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/lichee.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
