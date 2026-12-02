@@ -172,7 +172,7 @@ app.delete('/api/uploads/:id', async (req, res) => {
 const distDir = path.resolve(process.cwd(), 'dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
-  app.get('*', (_req, res) => {
+  app.use((_req, res) => {
     res.sendFile(path.join(distDir, 'index.html'));
   });
 }
